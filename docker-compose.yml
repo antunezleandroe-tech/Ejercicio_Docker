@@ -1,0 +1,11 @@
+services:
+  app_mqtt:
+    build: .
+    container_name: APP_mqtt_async
+    environment:
+      - TZ=America/Argentina/Buenos_Aires
+    env_file:
+      - .env # Permite interactuar con la terminal para capturar el Ctrl-C limpiamente
+    tty: true
+    stdin_open: true
+    init: true
